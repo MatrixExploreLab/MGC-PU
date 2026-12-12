@@ -12,24 +12,24 @@ Use Python 3.9 or later and a PyTorch build compatible with your CUDA environmen
 pip install -r requirements.txt
 ```
 
-## Pretrained weights
+## Pretrained Models
 
-Place the matching full-model state dictionary in `weights/`, or specify its path with `--weights`. DDP `module.` prefixes are supported. Parameters are loaded strictly.
+The pretrained model weights can be downloaded from the [GitHub Releases](https://github.com/MatrixExploreLab/MGC-PU/releases) page.
 
-| Input resolution | One-sided Halo | Checkpoint filename | Status |
-| --- | ---: | --- | --- |
-| 256 × 256 | 16 | `mgc_pu_256.pth` | To be provided |
-| 512 × 512 | 16 | `mgc_pu_512.pth` | Currently unavailable |
-| 1024 × 1024 | 32 | `mgc_pu_1024.pth` | To be provided |
-| 2048 × 2048 | 64 | `mgc_pu_2048.pth` | To be provided |
+| Input Resolution | Pretrained Weights |
+| :---: | :---: |
+| 256 × 256 | [Download](https://github.com/MatrixExploreLab/MGC-PU/releases/download/v1.0.0/mgc_pu_256.pth) |
+| 512 × 512 | Currently unavailable |
+| 1024 × 1024 | [Download](https://github.com/MatrixExploreLab/MGC-PU/releases/download/v1.0.0/mgc_pu_1024.pth) |
+| 2048 × 2048 | [Download](https://github.com/MatrixExploreLab/MGC-PU/releases/download/v1.0.0/mgc_pu_2048.pth) |
 
-No pretrained weights are included in this source package. Do not substitute a different scale's checkpoint when reproducing the paper.
+Please place the downloaded model weights in the `weights/` directory.
+
+The pretrained weights for the 512 × 512 resolution are currently unavailable.
 
 ## Input data
 
 Each MATLAB `.mat` file must contain a finite, real-valued 2D wrapped phase array in radians at the selected resolution. The default variable name is `interf` (simulated data); use `phase11` for the original real-data format. Optional reference phase arrays use `origin` (simulated) or `unw11` (real data). Use MATLAB v7 or earlier MAT files (not HDF5/v7.3). No ground truth is required for inference.
-
-Related dataset: [InSAR-DLPU](https://github.com/MatrixExploreLab/InSAR-DLPU). Availability of the exact MGC-PU evaluation sets is not established by this source package.
 
 ## Inference
 
